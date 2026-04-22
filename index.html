@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIA Platform — Sevinç Elif Şen</title>
+    <meta name="description" content="Budget Impact Analysis Platform for Health Economics — Multi-Country, Multi-Treatment, ISPOR BIA Guidelines">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box
+    }
+
+    :root {
+        --navy: #0f2439;
+        --navy2: #162d47;
+        --amber: #f59e0b;
+        --red: #c0392b;
+        --green: #27ae60;
+        --blue: #2980b9;
+        --gray: #64748b;
+        --ltgray: #f1f5f9;
+        --border: #e2e8f0
+    }
+
+    body {
+        font-family: 'DM Sans', system-ui, sans-serif;
+        background: var(--ltgray);
+        color: #1e293b;
+        overflow: hidden;
+        height: 100vh
+    }
+
+    .app {
+        display: flex;
+        height: 100vh
+    }/* Sidebar */
+
+    .sidebar {
+        width: 285px;
+        min-width: 285px;
+        background: var(--navy);
+        color: #e2e8f0;
+        padding: 16px 14px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #334155 transparent
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width:5px
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 4px
+    }
+
+    .brand-tag {
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        color: var(--amber);
+        text-transform: uppercase
+    }
+
+    .brand-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: #fff;
+        margin: 2px 0 1px
+    }
+
+    .brand-sub {
+        font-size: 8px;
+        color: var(--gray);
+        margin-bottom: 12px
+    }
+
+    .section-label {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: var(--amber);
+        text-transform: uppercase;
+        margin: 16px 0 7px
+    }
+
+    .sb-select {
+        width: 100%;
+        padding: 5px 7px;
+        border-radius: 5px;
+        border: 1px solid #334155;
+        background: var(--navy2);
+        color: #fff;
+        font-size: 10px;
+        font-family: inherit;
+        cursor: pointer
+    }
+
+    .sb-select:focus {
+        outline: 1px solid var(--amber)
+    }
+
+    .slider-row {
+        margin-bottom: 8px
+    }
+
+    .slider-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: #94a3b8;
+        margin-bottom: 2px
+    }
+
+    .slider-header .val {
+        font-weight: 700;
+        color: #fff
+    }
+
+    input[type=range] {
+        width: 100%;
+        accent-color: var(--amber);
+        height: 4px;
+        cursor: pointer
+    }
+
+    .num-input {
+        width: 100%;
+        padding: 4px 7px;
+        border-radius: 4px;
+        border: 1px solid #334155;
+        background: var(--navy2);
+        color: #fff;
+        font-size: 10px;
+        font-family: inherit
+    }
+
+    .num-input:focus {
+        outline: 1px solid var(--amber)
+    }
+
+    .num-label {
+        font-size: 10px;
+        color: #94a3b8;
+        margin-bottom: 2px
+    }
+
+    .eligible-box {
+        margin-top: 6px;
+        padding: 6px;
+        background: rgba(245, 158, 11, .1);
+        border-radius: 5px;
+        font-size: 9px;
+        color: var(--amber);
+        text-align: center
+    }
+
+    .eligible-box strong {
+        font-size: 12px
+    }
+
+    .tx-card {
+        margin-bottom: 8px;
+        padding: 7px;
+        border-radius: 5px
+    }
+
+    .tx-card.new {
+        background: rgba(41, 128, 185, .12);
+        border-left: 2px solid var(--blue)
+    }
+
+    .tx-card.soc {
+        background: rgba(255, 255, 255, .03);
+        border-left: 2px solid #475569
+    }
+
+    .tx-name {
+        font-size: 10px;
+        font-weight: 700;
+        margin-bottom: 4px
+    }
+
+    .tx-name.new-label {
+        color: #3498db
+    }
+
+    .tx-name.soc-label {
+        color: #94a3b8
+    }
+
+    .tx-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px
+    }
+
+    .tx-grid label {
+        font-size: 8px;
+        color: #64748b
+    }
+
+    .tx-grid input {
+        width: 100%;
+        padding: 1px 4px;
+        border-radius: 3px;
+        border: 1px solid #334155;
+        background: var(--navy2);
+        color: #fff;
+        font-size: 9px;
+        font-family: inherit
+    }
+
+    .ms-row {
+        display: flex;
+        gap: 2px;
+        margin-top: 4px
+    }
+
+    .ms-row input {
+        width: 100%;
+        padding: 1px 2px;
+        border-radius: 3px;
+        border: 1px solid #334155;
+        background: var(--navy2);
+        color: #fff;
+        font-size: 8px;
+        text-align: center;
+        font-family: inherit
+    }
+
+    .horizon-btns {
+        display: flex;
+        gap: 3px;
+        margin-top: 8px
+    }
+
+    .horizon-btn {
+        flex: 1;
+        padding: 4px 0;
+        border-radius: 4px;
+        font-size: 9px;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        transition: all .15s
+    }
+
+    .horizon-btn.active {
+        background: var(--amber);
+        color: var(--navy)
+    }
+
+    .horizon-btn.inactive {
+        background: rgba(255, 255, 255, .05);
+        color: var(--gray)
+    }/* Main */
+
+    .main {
+        flex: 1;
+        padding: 18px 20px;
+        overflow-y: auto;
+        scrollbar-width: thin
+    }
+
+    .main::-webkit-scrollbar {
+        width:6px
+    }
+
+    .main::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px
+    }
+
+    .tab-bar {
+        display: flex;
+        gap: 0;
+        border-bottom: 2px solid var(--border);
+        margin-bottom: 16px
+    }
+
+    .tab-btn {
+        padding: 8px 18px;
+        font-size: 11px;
+        font-weight: 400;
+        color: #94a3b8;
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        margin-bottom: -2px;
+        font-family: inherit;
+        transition: all .15s
+    }
+
+    .tab-btn.active {
+        font-weight: 700;
+        color: var(--navy);
+        border-bottom-color: var(--navy)
+    }
+
+    .export-btns {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-left: auto
+    }
+
+    .export-btn {
+        padding: 5px 14px;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 9px;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all .15s
+    }
+
+    .export-btn:hover {
+        opacity: .85
+    }
+
+    .export-csv {
+        background: var(--navy);
+        color: #fff
+    }
+
+    .export-report {
+        background: var(--red);
+        color: #fff
+    }
+
+    .page-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--navy);
+        margin: 0
+    }
+
+    .page-sub {
+        font-size: 10px;
+        color: var(--gray);
+        margin-bottom: 14px
+    }
+
+    .kpi-row {
+        display: flex;
+        gap: 9px;
+        margin-bottom: 14px;
+        flex-wrap: wrap
+    }
+
+    .kpi {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 10px 12px;
+        flex: 1;
+        min-width: 130
+    }
+
+    .kpi-label {
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #94a3b8;
+        text-transform: uppercase
+    }
+
+    .kpi-value {
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-top: 2px
+    }
+
+    .kpi-sub {
+        font-size: 9px;
+        color: #94a3b8;
+        margin-top: 1px
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 7px;
+        padding: 13px;
+        border: 1px solid var(--border);
+        margin-bottom: 12px
+    }
+
+    .card-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 8px
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px
+    }
+
+    th {
+        text-align: right;
+        padding: 5px 8px;
+        color: var(--gray);
+        font-weight: 600;
+        font-size: 9px;
+        border-bottom: 2px solid var(--border)
+    }
+
+    th:first-child {
+        text-align: left
+    }
+
+    td {
+        padding: 5px 8px;
+        text-align: right;
+        border-bottom: 1px solid #f1f5f9
+    }
+
+    td:first-child {
+        text-align: left
+    }
+
+    .total-row {
+        border-top: 2px solid var(--navy);
+        background: #f8fafc
+    }
+
+    .total-row td {
+        font-weight: 700;
+        padding: 7px 8px
+    }
+
+    .note-box {
+        margin-top: 14px;
+        padding: 9px;
+        background: #fffbeb;
+        border-left: 3px solid var(--amber);
+        border-radius: 4px;
+        font-size: 8px;
+        color: #92400e
+    }
+
+    .footer {
+        margin-top: 8px;
+        font-size: 8px;
+        color: #94a3b8;
+        text-align: center
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px
+    }
+
+    .pos {
+        color:var(--red)
+    }
+
+    .neg {
+        color:var(--green)
+    }
+
+    .purple {
+        color: #8e44ad
+    }
+
+    svg text {
+        font-family: 'DM Sans', system-ui, sans-serif
+    }
+
+    @media (max-width: 900px) {
+        .sidebar {
+            width: 240px;
+            min-width:240px
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar" id="sidebar"></div>
+        <div class="main" id="main"></div>
+    </div>
+
+    <script>
+    // ═══════════════════════════════════════
+    // DATA
+    // ═══════════════════════════════════════
+    const COUNTRIES = {
+        greece: {
+            name: "Greece",
+            cur: "€",
+            disc: .035,
+            hta: "EOF/EOPYY",
+            flag: "🇬🇷",
+            pop: 10678632,
+            growth: -.0045
+        },
+        ireland: {
+            name: "Ireland",
+            cur: "€",
+            disc: .04,
+            hta: "NCPE/HSE",
+            flag: "🇮🇪",
+            pop: 5100000,
+            growth: .008
+        },
+        uk: {
+            name: "UK",
+            cur: "£",
+            disc: .035,
+            hta: "NICE",
+            flag: "🇬🇧",
+            pop: 67000000,
+            growth: .005
+        },
+        netherlands: {
+            name: "Netherlands",
+            cur: "€",
+            disc: .04,
+            hta: "ZIN",
+            flag: "🇳🇱",
+            pop: 17500000,
+            growth: .003
+        },
+        saudi: {
+            name: "Saudi Arabia",
+            cur: "SAR",
+            disc: .03,
+            hta: "SFDA",
+            flag: "🇸🇦",
+            pop: 36000000,
+            growth: .015
+        },
+        canada: {
+            name: "Canada",
+            cur: "C$",
+            disc: .015,
+            hta: "CADTH",
+            flag: "🇨🇦",
+            pop: 40000000,
+            growth: .01
+        },
+        germany: {
+            name: "Germany",
+            cur: "€",
+            disc: .03,
+            hta: "IQWiG/G-BA",
+            flag: "🇩🇪",
+            pop: 84000000,
+            growth: -.002
+        },
+        australia: {
+            name: "Australia",
+            cur: "A$",
+            disc: .05,
+            hta: "PBAC",
+            flag: "🇦🇺",
+            pop: 26000000,
+            growth: .012
+        },
+        sweden: {
+            name: "Sweden",
+            cur: "SEK",
+            disc: .03,
+            hta: "TLV",
+            flag: "🇸🇪",
+            pop: 10500000,
+            growth: .005
+        },
+        generic: {
+            name: "Custom",
+            cur: "$",
+            disc: .03,
+            hta: "Custom",
+            flag: "🌍",
+            pop: 10000000,
+            growth: 0
+        },
+    };
+
+    const PRESETS = {
+        nivo_ec_greece: {
+            name: "Nivolumab+Ipi — Esophageal Ca (Greece)",
+            incidence: 3.29,
+            filters: [{
+                name: "Stage III+IV at diagnosis",
+                rate: .65
+            }, {
+                name: "ESCC histology",
+                rate: .70
+            }, {
+                name: "Unresectable disease",
+                rate: .70
+            }, {
+                name: "Eligible for systemic Tx",
+                rate: 1.0
+            }, {
+                name: "PD-L1 ≥1% (TC)",
+                rate: .40
+            }],
+            treatments: [
+            {
+                name: "Nivo + Ipi",
+                isNew: true,
+                ms: [.05, .05, .05, .05, .05],
+                drug: 38574,
+                admin: 636,
+                mon: 733,
+                ae: 554,
+                dm: 1786,
+                subTx: 0,
+                ttd: [5.93, 1.36, 0, 0, 0]
+            },
+            {
+                name: "Nivo + Chemo",
+                isNew: true,
+                ms: [0, 0, 0, 0, 0],
+                drug: 24661,
+                admin: 456,
+                mon: 733,
+                ae: 452,
+                dm: 1786,
+                subTx: 0,
+                ttd: [7.52, 1.35, 0, 0, 0]
+            },
+            {
+                name: "Chemotherapy",
+                isNew: false,
+                ms: [.70, .60, .50, .50, .50],
+                drug: 5571,
+                admin: 424,
+                mon: 733,
+                ae: 452,
+                dm: 1120,
+                subTx: 0,
+                ttd: [3.45, 0, 0, 0, 0]
+            },
+            {
+                name: "Pembro + Chemo",
+                isNew: false,
+                ms: [.30, .40, .50, .50, .50],
+                drug: 31293,
+                admin: 456,
+                mon: 733,
+                ae: 452,
+                dm: 2474,
+                subTx: 0,
+                ttd: [7.37, 2.47, .87, 0, 0]
+            },
+            ]
+        },
+        alzheimer_irl: {
+            name: "Alzheimer's DMT — Early Stage (Ireland)",
+            incidence: 7.42,
+            filters: [{
+                name: "Early-stage AD",
+                rate: .35
+            }, {
+                name: "Biomarker positive",
+                rate: .60
+            }, {
+                name: "Eligible for treatment",
+                rate: .80
+            }],
+            treatments: [
+            {
+                name: "Lecanemab",
+                isNew: true,
+                ms: [.015, .03, .05, .065, .08],
+                drug: 22000,
+                admin: 1200,
+                mon: 12800,
+                ae: 800,
+                dm: 2000,
+                subTx: 0,
+                ttd: [12, 12, 12, 12, 12]
+            },
+            {
+                name: "AChEI (SoC)",
+                isNew: false,
+                ms: [.985, .97, .95, .935, .92],
+                drug: 2800,
+                admin: 200,
+                mon: 3600,
+                ae: 150,
+                dm: 1500,
+                subTx: 0,
+                ttd: [12, 12, 12, 12, 12]
+            },
+            ]
+        },
+        io_nsclc: {
+            name: "IO Combination — 1L NSCLC",
+            incidence: 45,
+            filters: [{
+                name: "Stage IIIB-IV",
+                rate: .40
+            }, {
+                name: "Non-squamous",
+                rate: .70
+            }, {
+                name: "EGFR/ALK wild-type",
+                rate: .75
+            }, {
+                name: "Fit for 1L therapy",
+                rate: .85
+            }],
+            treatments: [
+            {
+                name: "New IO Combo",
+                isNew: true,
+                ms: [.05, .15, .25, .30, .30],
+                drug: 95000,
+                admin: 2400,
+                mon: 4800,
+                ae: 3200,
+                dm: 6000,
+                subTx: 8000,
+                ttd: [9.2, 4.1, 1.5, 0, 0]
+            },
+            {
+                name: "Pembro + Chemo",
+                isNew: false,
+                ms: [.55, .50, .45, .40, .40],
+                drug: 72000,
+                admin: 1800,
+                mon: 4200,
+                ae: 2800,
+                dm: 5500,
+                subTx: 6000,
+                ttd: [8.5, 3.2, 1, 0, 0]
+            },
+            {
+                name: "Chemo alone",
+                isNew: false,
+                ms: [.40, .35, .30, .30, .30],
+                drug: 8000,
+                admin: 1200,
+                mon: 2400,
+                ae: 1500,
+                dm: 3000,
+                subTx: 4000,
+                ttd: [4.5, .5, 0, 0, 0]
+            },
+            ]
+        },
+        custom: {
+            name: "Custom / Manual Entry",
+            incidence: 10,
+            filters: [{
+                name: "Filter 1",
+                rate: .50
+            }, {
+                name: "Filter 2",
+                rate: .80
+            }],
+            treatments: [
+            {
+                name: "New Drug",
+                isNew: true,
+                ms: [.05, .10, .15, .20, .25],
+                drug: 20000,
+                admin: 500,
+                mon: 3000,
+                ae: 400,
+                dm: 1000,
+                subTx: 0,
+                ttd: [12, 12, 12, 12, 12]
+            },
+            {
+                name: "Standard of Care",
+                isNew: false,
+                ms: [.95, .90, .85, .80, .75],
+                drug: 5000,
+                admin: 300,
+                mon: 1500,
+                ae: 200,
+                dm: 800,
+                subTx: 0,
+                ttd: [12, 12, 12, 12, 12]
+            },
+            ]
+        },
+    };
+
+    // ═══════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════
+    let state = {
+        tab: "dashboard",
+        countryKey: "greece",
+        presetKey: "nivo_ec_greece",
+        horizon: 5,
+        incidence: 3.29,
+        filters: JSON.parse(JSON.stringify(PRESETS.nivo_ec_greece.filters)),
+        treatments: JSON.parse(JSON.stringify(PRESETS.nivo_ec_greece.treatments)),
+    };
+
+    function getCountry() {
+        return COUNTRIES[state.countryKey];
+    }
+    function getCur() {
+        return getCountry().cur;
+    }
+
+    // ═══════════════════════════════════════
+    // BIA ENGINE
+    // ═══════════════════════════════════════
+    function fmt(v, c) {
+        const neg = v < 0;
+        const a = Math.abs(v);
+        let s;
+        if (a >= 1e9)
+            s = c + (a / 1e9).toFixed(1) + "B";
+        else if (a >= 1e6)
+            s = c + (a / 1e6).toFixed(1) + "M";
+        else if (a >= 1e3)
+            s = c + (a / 1e3).toFixed(1) + "K";
+        else
+            s = c + a.toFixed(0);
+        return neg ? "-" + s : s;
+    }
+
+    function runBIA(cfg) {
+        const co = cfg || {};
+        const country = co.country || getCountry();
+        const horizon = co.horizon || state.horizon;
+        const incidence = co.incidence !== undefined ? co.incidence : state.incidence;
+        const filters = co.filters || state.filters;
+        const treatments = co.treatments || state.treatments;
+        const years = [];
+        let cumW = 0,
+            cumWO = 0;
+
+        for (let y = 0; y < horizon; y++) {
+            let pop = country.pop * Math.pow(1 + country.growth, y);
+            let incident = pop * (incidence / 100000);
+            let eligible = incident;
+            for (const f of filters)
+                eligible *= f.rate;
+
+            let totalWith = 0,
+                totalWithout = 0;
+            const txD = [];
+            const totalNonNewMS = treatments.filter(t => !t.isNew).reduce((s, t) => s + (t.ms[Math.min(y, t.ms.length - 1)] || 0), 0);
+
+            for (const tx of treatments) {
+                const ms = tx.ms[Math.min(y, tx.ms.length - 1)] || 0;
+                const pts = eligible * ms;
+                const msWO = tx.isNew ? 0 : (totalNonNewMS > 0 ? (tx.ms[Math.min(y, tx.ms.length - 1)] || 0) / totalNonNewMS : 0);
+                const ptsWO = eligible * msWO;
+                const ttd = tx.ttd[Math.min(y, tx.ttd.length - 1)] || 0;
+                const frac = Math.min(ttd / 12, 1);
+                const costPP = (tx.drug + tx.admin + tx.mon + tx.ae + tx.dm + tx.subTx) * frac + tx.dm * (1 - frac) * .3;
+                const cWith = pts * costPP;
+                const cWO = ptsWO * costPP;
+                totalWith += cWith;
+                totalWithout += cWO;
+                txD.push({
+                    name: tx.name,
+                    isNew: tx.isNew,
+                    ms,
+                    msWO,
+                    pts,
+                    ptsWO,
+                    cWith,
+                    cWO,
+                    drugC: pts * tx.drug * frac,
+                    adminC: pts * tx.admin * frac,
+                    monC: pts * tx.mon * frac,
+                    aeC: pts * tx.ae * frac,
+                    dmC: pts * (tx.dm * frac + tx.dm * (1 - frac) * .3),
+                    subTxC: pts * tx.subTx * frac
+                });
+            }
+            const inc = totalWith - totalWithout;
+            cumW += totalWith;
+            cumWO += totalWithout;
+            years.push({
+                year: y + 1,
+                pop,
+                incident,
+                eligible,
+                totalWith,
+                totalWithout,
+                inc,
+                cumW,
+                cumWO,
+                cumInc: cumW - cumWO,
+                pct: totalWithout > 0 ? (inc / totalWithout) * 100 : 0,
+                txD
+            });
+        }
+        return {
+            years,
+            cumW,
+            cumWO,
+            cumInc: cumW - cumWO
+        };
+    }
+
+    function runDSA() {
+        const base = runBIA().cumInc;
+        const params = [];
+        const country = getCountry();
+        params.push({
+            label: "Population size",
+            run: f => ({
+                country: {
+                    ...country,
+                    pop: country.pop * f
+                }
+            })
+        });
+        params.push({
+            label: "Incidence rate",
+            run: f => ({
+                incidence: state.incidence * f
+            })
+        });
+        state.treatments.forEach((tx, i) => {
+            params.push({
+                label: "Drug: " + tx.name,
+                run: f => {
+                    const ts = JSON.parse(JSON.stringify(state.treatments));
+                    ts[i].drug = tx.drug * f;
+                    return {
+                        treatments: ts
+                    };
+                }
+            });
+        });
+        state.treatments.filter(t => t.isNew).forEach((tx, i) => {
+            const idx = state.treatments.indexOf(tx);
+            params.push({
+                label: "MS: " + tx.name,
+                run: f => {
+                    const ts = JSON.parse(JSON.stringify(state.treatments));
+                    ts[idx].ms = tx.ms.map(m => Math.min(m * f, 1));
+                    return {
+                        treatments: ts
+                    };
+                }
+            });
+        });
+        state.filters.forEach((fl, i) => {
+            params.push({
+                label: "Filter: " + fl.name,
+                run: f => {
+                    const fs = JSON.parse(JSON.stringify(state.filters));
+                    fs[i].rate = Math.min(fl.rate * f, 1);
+                    return {
+                        filters: fs
+                    };
+                }
+            });
+        });
+        return params.map(p => {
+            const lo = runBIA(p.run(.8)).cumInc;
+            const hi = runBIA(p.run(1.2)).cumInc;
+            return {
+                label: p.label,
+                low: Math.min(lo, hi),
+                high: Math.max(lo, hi),
+                base,
+                range: Math.abs(hi - lo)
+            };
+        }).sort((a, b) => b.range - a.range).slice(0, 10);
+    }
+
+    // ═══════════════════════════════════════
+    // RENDER
+    // ═══════════════════════════════════════
+    function render() {
+        renderSidebar();
+        renderMain();
+    }
+
+    function renderSidebar() {
+        const co = getCountry();
+        const res = runBIA();
+        const yr1 = res.years[0];
+        let h = `
+    <div class="brand-tag">ADVANCED BIA ENGINE</div>
+    <div class="brand-title">Budget Impact Model</div>
+    <div class="brand-sub">Multi-Treatment · Cohort-Based · 7 Cost Layers</div>
+
+    <div class="section-label">Country / HTA</div>
+    <select class="sb-select" onchange="setCountry(this.value)">
+      ${Object.entries(COUNTRIES).map(([k, v]) => `<option value="${k}" ${k === state.countryKey ? "selected" : ""}>${v.flag} ${v.name} (${v.hta})</option>`).join("")}
+    </select>
+
+    <div class="section-label">Therapeutic Area</div>
+    <select class="sb-select" onchange="loadPreset(this.value)">
+      ${Object.entries(PRESETS).map(([k, v]) => `<option value="${k}" ${k === state.presetKey ? "selected" : ""}>${v.name}</option>`).join("")}
+    </select>
+
+    <div class="section-label">Population Cascade</div>
+    <div style="font-size:9px;color:#94a3b8">Pop: ${co.pop.toLocaleString()} · Growth: ${(co.growth * 100).toFixed(2)}%</div>
+    <div class="slider-row" style="margin-top:6px">
+      <div class="slider-header"><span>Incidence (/100K)</span><span class="val">${state.incidence.toFixed(2)}</span></div>
+      <input type="range" min="0.1" max="100" step="0.01" value="${state.incidence}" oninput="state.incidence=+this.value;render()">
+    </div>
+    ${state.filters.map((f, i) => `
+      <div class="slider-row">
+        <div class="slider-header"><span>${f.name}</span><span class="val">${(f.rate * 100).toFixed(0)}%</span></div>
+        <input type="range" min="0" max="1" step="0.01" value="${f.rate}" oninput="state.filters[${i}].rate=+this.value;render()">
+      </div>
+    `).join("")}
+    <div class="eligible-box">Eligible Yr1: <strong>${yr1 ? yr1.eligible.toFixed(1) : "0"}</strong> patients</div>
+
+    <div class="section-label">Treatments (${state.treatments.length})</div>
+    ${state.treatments.map((tx, i) => `
+      <div class="tx-card ${tx.isNew ? "new" : "soc"}">
+        <div class="tx-name ${tx.isNew ? "new-label" : "soc-label"}">${tx.name} ${tx.isNew ? "(NEW)" : "(SoC)"}</div>
+        <div class="tx-grid">
+          ${[["Drug", tx.drug, "drug"], ["Admin", tx.admin, "admin"], ["Mon", tx.mon, "mon"], ["AE", tx.ae, "ae"], ["DM", tx.dm, "dm"], ["SubTx", tx.subTx, "subTx"]].map(([l, v, f]) => `
+            <div><label>${l}</label><input type="number" value="${v}" onchange="state.treatments[${i}].${f}=+this.value;render()"></div>
+          `).join("")}
+        </div>
+        <div style="font-size:8px;color:#64748b;margin-top:4px">Market share by year:</div>
+        <div class="ms-row">
+          ${Array.from({length: state.horizon}).map((_, yi) => `<input type="number" value="${tx.ms[yi] || 0}" step="0.01" min="0" max="1" onchange="state.treatments[${i}].ms[${yi}]=+this.value;render()">`).join("")}
+        </div>
+      </div>
+    `).join("")}
+
+    <div class="section-label">Time Horizon</div>
+    <div class="horizon-btns">
+      ${[3, 5, 7, 10].map(h => `<button class="horizon-btn ${state.horizon === h ? "active" : "inactive"}" onclick="state.horizon=${h};render()">${h}yr</button>`).join("")}
+    </div>
+  `;
+        document.getElementById("sidebar").innerHTML = h;
+    }
+
+    function renderMain() {
+        const res = runBIA();
+        const co = getCountry();
+        const cur = co.cur;
+        const last = res.years[res.years.length - 1];
+        const sensData = state.tab === "sensitivity" ? runDSA() : [];
+
+        let tabs = `
+    <div class="tab-bar">
+      ${[["dashboard", "Dashboard"], ["breakdown", "Cost Breakdown"], ["sensitivity", "Sensitivity"], ["population", "Population"]].map(([k, l]) => `
+        <button class="tab-btn ${state.tab === k ? "active" : ""}" onclick="state.tab='${k}';render()">${l}</button>
+      `).join("")}
+      <div class="export-btns">
+        <button class="export-btn export-csv" onclick="exportCSV()">↓ CSV</button>
+        <button class="export-btn export-report" onclick="exportReport()">↓ Report</button>
+      </div>
+    </div>
+  `;
+
+        let content = "";
+
+        if (state.tab === "dashboard") {
+            const incColor = last.inc >= 0 ? "pos" : "neg";
+            const cumColor = res.cumInc >= 0 ? "pos" : "neg";
+            content = `
+      <h1 class="page-title">${PRESETS[state.presetKey]?.name || "Custom BIA"}</h1>
+      <div class="page-sub">${co.flag} ${co.name} (${co.hta}) · ${state.horizon}-Year · ISPOR BIA Guidelines</div>
+
+      <div class="kpi-row">
+        <div class="kpi" style="border-top:3px solid var(--blue)"><div class="kpi-label">Eligible Yr 1</div><div class="kpi-value">${res.years[0].eligible.toFixed(1)}</div><div class="kpi-sub">of ${res.years[0].incident.toFixed(0)} incident</div></div>
+        <div class="kpi" style="border-top:3px solid var(--navy)"><div class="kpi-label">On New Tx Yr ${state.horizon}</div><div class="kpi-value">${last.txD.filter(t => t.isNew).reduce((s, t) => s + t.pts, 0).toFixed(1)}</div><div class="kpi-sub">patients</div></div>
+        <div class="kpi" style="border-top:3px solid ${last.inc >= 0 ? "var(--red)" : "var(--green)"}"><div class="kpi-label">Annual Yr ${state.horizon}</div><div class="kpi-value ${incColor}">${fmt(last.inc, cur)}</div><div class="kpi-sub">${last.pct.toFixed(2)}% budget impact</div></div>
+        <div class="kpi" style="border-top:3px solid ${res.cumInc >= 0 ? "#8e44ad" : "var(--green)"}"><div class="kpi-label">Cumulative ${state.horizon}-Yr</div><div class="kpi-value ${cumColor}">${fmt(res.cumInc, cur)}</div><div class="kpi-sub">vs without new entry</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Total Budget: With vs Without</div>${svgStackedBar(res.years, cur)}</div>
+        <div class="card"><div class="card-title">Incremental Budget Impact</div>${svgIncrementalBar(res.years, cur)}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Year-by-Year Results</div>
+        <table>
+          <thead><tr><th style="text-align:left">Year</th><th>Eligible</th><th>Without</th><th>With</th><th>Incremental</th><th>% Impact</th><th>Cumulative</th></tr></thead>
+          <tbody>
+            ${res.years.map(y => `<tr>
+              <td style="text-align:left">Year ${y.year}</td>
+              <td>${y.eligible.toFixed(1)}</td>
+              <td>${fmt(y.totalWithout, cur)}</td>
+              <td>${fmt(y.totalWith, cur)}</td>
+              <td style="font-weight:700" class="${y.inc >= 0 ? "pos" : "neg"}">${fmt(y.inc, cur)}</td>
+              <td>${y.pct.toFixed(2)}%</td>
+              <td class="purple" style="font-weight:600">${fmt(y.cumInc, cur)}</td>
+            </tr>`).join("")}
+            <tr class="total-row">
+              <td style="text-align:left" colspan="4">Cumulative ${state.horizon}-year</td>
+              <td class="${res.cumInc >= 0 ? "pos" : "neg"}" style="font-size:12px">${fmt(res.cumInc, cur)}</td>
+              <td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+        }
+
+        if (state.tab === "breakdown") {
+            content = `
+      <h1 class="page-title">Cost Breakdown by Treatment</h1>
+      <div class="page-sub">7 cost layers: Drug, Administration, Monitoring, AE, Disease Management, Subsequent Tx, Other</div>
+      ${res.years.map(y => `
+        <div class="card">
+          <div class="card-title">Year ${y.year} — ${y.eligible.toFixed(1)} eligible</div>
+          <table>
+            <thead><tr><th style="text-align:left">Treatment</th><th>MS</th><th>Pts</th><th>Drug</th><th>Admin</th><th>Mon</th><th>AE</th><th>DM</th><th>SubTx</th><th>Total</th></tr></thead>
+            <tbody>
+              ${y.txD.map(tx => `<tr style="background:${tx.isNew ? "#eff6ff" : "transparent"}">
+                <td style="text-align:left;font-weight:600;color:${tx.isNew ? "var(--blue)" : "#334155"}">${tx.name}</td>
+                <td>${(tx.ms * 100).toFixed(1)}%</td><td>${tx.pts.toFixed(1)}</td>
+                <td>${fmt(tx.drugC, cur)}</td><td>${fmt(tx.adminC, cur)}</td><td>${fmt(tx.monC, cur)}</td>
+                <td>${fmt(tx.aeC, cur)}</td><td>${fmt(tx.dmC, cur)}</td><td>${fmt(tx.subTxC, cur)}</td>
+                <td style="font-weight:700">${fmt(tx.cWith, cur)}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `).join("")}
+    `;
+        }
+
+        if (state.tab === "sensitivity") {
+            content = `
+      <h1 class="page-title">Deterministic Sensitivity Analysis</h1>
+      <div class="page-sub">Parameters varied ±20% — top 10 drivers</div>
+      <div class="card"><div class="card-title">Tornado Diagram</div>${svgTornado(sensData, cur)}</div>
+      <div class="card">
+        <table>
+          <thead><tr><th style="text-align:left">Parameter</th><th>Low (-20%)</th><th>Base</th><th>High (+20%)</th><th>Range</th></tr></thead>
+          <tbody>
+            ${sensData.map((d, i) => `<tr style="font-weight:${i < 3 ? 600 : 400}">
+              <td style="text-align:left">${d.label}</td>
+              <td>${fmt(d.low, cur)}</td><td>${fmt(d.base, cur)}</td><td>${fmt(d.high, cur)}</td>
+              <td class="pos" style="font-weight:700">${fmt(d.range, cur)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+        }
+
+        if (state.tab === "population") {
+            content = `
+      <h1 class="page-title">Population Cascade</h1>
+      <div class="page-sub">Sequential filtering: general population → eligible patients</div>
+      <div class="card">
+        <table>
+          <thead><tr><th style="text-align:left">Step</th>${res.years.map(y => `<th>Yr ${y.year}</th>`).join("")}</tr></thead>
+          <tbody>
+            <tr><td style="text-align:left;font-weight:600">General population</td>${res.years.map(y => `<td>${Math.round(y.pop).toLocaleString()}</td>`).join("")}</tr>
+            <tr><td style="text-align:left;font-weight:600">Incident cases</td>${res.years.map(y => `<td>${y.incident.toFixed(1)}</td>`).join("")}</tr>
+            <tr style="background:#eff6ff"><td style="text-align:left;font-weight:700;color:var(--blue)">Eligible patients</td>${res.years.map(y => `<td style="font-weight:700;color:var(--blue)">${y.eligible.toFixed(1)}</td>`).join("")}</tr>
+            ${state.treatments.map((tx, i) => `
+              <tr style="background:${tx.isNew ? "#fef3c7" : "transparent"}">
+                <td style="text-align:left;padding-left:18px;color:${tx.isNew ? "#d97706" : "var(--gray)"}">${tx.name}</td>
+                ${res.years.map(y => `<td>${y.txD[i]?.pts.toFixed(1) || "0"}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Filter Cascade</div>
+        <div style="font-size:11px;line-height:1.8">
+          <div>Base: <strong>${getCountry().pop.toLocaleString()}</strong> · Growth: ${(getCountry().growth * 100).toFixed(2)}%</div>
+          <div>Incidence: <strong>${state.incidence}/100,000</strong></div>
+          ${state.filters.map(f => `<div style="padding-left:14px;border-left:2px solid var(--border)">→ ${f.name}: <strong>${(f.rate * 100).toFixed(0)}%</strong></div>`).join("")}
+        </div>
+      </div>
+    `;
+        }
+
+        document.getElementById("main").innerHTML = tabs + content + `
+    <div class="note-box"><strong>Methodology:</strong> Multi-treatment BIA with 7 cost layers, TTD-weighted duration, population cascade. ISPOR BIA Good Practice (Sullivan et al., 2014).</div>
+    <div class="footer">Sevinç Elif Şen — ${new Date().getFullYear()} · Advanced BIA Platform v3 · Health Economist | HEOR & Decision Modelling</div>
+  `;
+    }
+
+    // ═══════════════════════════════════════
+    // SVG CHARTS
+    // ═══════════════════════════════════════
+    function svgStackedBar(data, cur) {
+        const h = 170,
+            maxV = Math.max(...data.map(d => Math.max(Math.abs(d.totalWith), Math.abs(d.totalWithout)))) * 1.1 || 1;
+        let s = `<svg width="100%" viewBox="0 0 500 215" preserveAspectRatio="xMidYMid meet">`;
+        [0, .25, .5, .75, 1].forEach(f => {
+            s += `<line x1="55" y1="${h - f * h + 12}" x2="490" y2="${h - f * h + 12}" stroke="#eee" stroke-width=".5"/><text x="50" y="${h - f * h + 16}" text-anchor="end" font-size="7" fill="#999">${fmt(maxV * f, cur)}</text>`;
+        });
+        data.forEach((d, i) => {
+            const gap = 435 / data.length,
+                x = 60 + i * gap,
+                bw = gap * .32;
+            const hW = (Math.abs(d.totalWithout) / maxV) * h,
+                hN = (Math.abs(d.totalWith) / maxV) * h;
+            s += `<rect x="${x}" y="${h - hW + 12}" width="${bw}" height="${hW}" fill="#94a3b8" rx="2"/>`;
+            s += `<rect x="${x + bw + 3}" y="${h - hN + 12}" width="${bw}" height="${hN}" fill="#2980b9" rx="2"/>`;
+            s += `<text x="${x + bw}" y="${h + 28}" text-anchor="middle" font-size="9" fill="#666">Yr ${d.year}</text>`;
+        });
+        s += `<rect x="60" y="200" width="10" height="10" fill="#94a3b8" rx="2"/><text x="74" y="209" font-size="8" fill="#666">Without</text>`;
+        s += `<rect x="140" y="200" width="10" height="10" fill="#2980b9" rx="2"/><text x="154" y="209" font-size="8" fill="#666">With new entry</text></svg>`;
+        return s;
+    }
+
+    function svgIncrementalBar(data, cur) {
+        const vals = data.map(d => d.inc);
+        const maxA = Math.max(...vals.map(Math.abs)) * 1.2 || 1;
+        const h = 110,
+            mid = h / 2 + 12;
+        let s = `<svg width="100%" viewBox="0 0 500 145" preserveAspectRatio="xMidYMid meet">`;
+        s += `<line x1="55" y1="${mid}" x2="490" y2="${mid}" stroke="#334155" stroke-width="1"/>`;
+        data.forEach((d, i) => {
+            const gap = 435 / data.length,
+                x = 60 + i * gap,
+                bw = gap * .55;
+            const barH = (Math.abs(d.inc) / maxA) * (h / 2);
+            const isP = d.inc >= 0;
+            s += `<rect x="${x}" y="${isP ? mid - barH : mid}" width="${bw}" height="${barH}" fill="${isP ? "#e74c3c" : "#27ae60"}" rx="2" opacity=".85"/>`;
+            s += `<text x="${x + bw / 2}" y="${mid + h / 2 + 12}" text-anchor="middle" font-size="9" fill="#666">Yr ${d.year}</text>`;
+            s += `<text x="${x + bw / 2}" y="${isP ? mid - barH - 3 : mid + barH + 10}" text-anchor="middle" font-size="7" fill="${isP ? "#c0392b" : "#1e8449"}">${fmt(d.inc, cur)}</text>`;
+        });
+        s += `</svg>`;
+        return s;
+    }
+
+    function svgTornado(sensData, cur) {
+        if (!sensData.length)
+            return "<p style='color:#94a3b8;font-size:11px'>Loading...</p>";
+        const base = sensData[0].base;
+        const allV = sensData.flatMap(d => [d.low, d.high]);
+        const mn = Math.min(...allV),
+            mx = Math.max(...allV),
+            rng = mx - mn || 1;
+        const bH = 22,
+            gap = 4,
+            pL = 170,
+            pR = 25,
+            w = 560;
+        const cW = w - pL - pR,
+            svgH = sensData.length * (bH + gap) + 30;
+        const toX = v => pL + ((v - mn) / rng) * cW;
+        const bX = toX(base);
+        const cols = ["#c0392b", "#e74c3c", "#e67e22", "#f39c12", "#f1c40f", "#95a5a6", "#7f8c8d", "#bdc3c7", "#3498db", "#2ecc71"];
+        let s = `<svg width="100%" viewBox="0 0 ${w} ${svgH}" preserveAspectRatio="xMidYMid meet">`;
+        s += `<line x1="${bX}" y1="5" x2="${bX}" y2="${svgH - 8}" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+        s += `<text x="${bX}" y="${svgH}" text-anchor="middle" font-size="7" fill="#2c3e50">Base: ${fmt(base, cur)}</text>`;
+        sensData.forEach((d, i) => {
+            const y = 12 + i * (bH + gap),
+                x1 = toX(d.low),
+                x2 = toX(d.high);
+            const lbl = d.label.length > 30 ? d.label.slice(0, 30) + "…" : d.label;
+            s += `<text x="${pL - 6}" y="${y + bH / 2 + 3}" text-anchor="end" font-size="8" fill="#334155" font-weight="${i < 3 ? 700 : 400}">${lbl}</text>`;
+            s += `<rect x="${x1}" y="${y}" width="${Math.max(1, x2 - x1)}" height="${bH}" fill="${cols[i % cols.length]}" rx="3" opacity=".8"/>`;
+            s += `<text x="${x1 - 3}" y="${y + bH / 2 + 3}" text-anchor="end" font-size="6" fill="#888">${fmt(d.low, cur)}</text>`;
+            s += `<text x="${x2 + 3}" y="${y + bH / 2 + 3}" text-anchor="start" font-size="6" fill="#888">${fmt(d.high, cur)}</text>`;
+        });
+        s += `</svg>`;
+        return s;
+    }
+
+    // ═══════════════════════════════════════
+    // ACTIONS
+    // ═══════════════════════════════════════
+    function setCountry(k) {
+        state.countryKey = k;
+        render();
+    }
+
+    function loadPreset(k) {
+        state.presetKey = k;
+        const p = PRESETS[k];
+        state.incidence = p.incidence;
+        state.filters = JSON.parse(JSON.stringify(p.filters));
+        state.treatments = JSON.parse(JSON.stringify(p.treatments));
+        render();
+    }
+
+    function exportCSV() {
+        const res = runBIA();
+        const co = getCountry();
+        const cur = co.cur;
+        let csv = `Advanced BIA Platform - ${PRESETS[state.presetKey]?.name || "Custom"}\nCountry,${co.name}\nCurrency,${cur}\nDate,${new Date().toISOString().slice(0, 10)}\n\n`;
+        csv += `Year,Population,Incident,Eligible,Without New Entry,With New Entry,Incremental,% Impact,Cumulative\n`;
+        res.years.forEach(y => csv += `${y.year},${Math.round(y.pop)},${y.incident.toFixed(1)},${y.eligible.toFixed(1)},${y.totalWithout.toFixed(0)},${y.totalWith.toFixed(0)},${y.inc.toFixed(0)},${y.pct.toFixed(2)}%,${y.cumInc.toFixed(0)}\n`);
+        csv += `\nCumulative,,,,${res.cumWO.toFixed(0)},${res.cumW.toFixed(0)},${res.cumInc.toFixed(0)}\n`;
+        csv += `\nTreatment Details Year 1\nTreatment,MS,Patients,Drug,Admin,Monitor,AE,DM,SubTx,Total\n`;
+        res.years[0].txD.forEach(tx => csv += `${tx.name},${(tx.ms * 100).toFixed(1)}%,${tx.pts.toFixed(1)},${tx.drugC.toFixed(0)},${tx.adminC.toFixed(0)},${tx.monC.toFixed(0)},${tx.aeC.toFixed(0)},${tx.dmC.toFixed(0)},${tx.subTxC.toFixed(0)},${tx.cWith.toFixed(0)}\n`);
+        const blob = new Blob([csv], {
+            type: "text/csv"
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `BIA_${co.name.replace(/\s/g, "_")}_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+    }
+
+    function exportReport() {
+        const res = runBIA();
+        const co = getCountry();
+        const cur = co.cur;
+        const last = res.years[res.years.length - 1];
+        const sensData = runDSA();
+        const now = new Date().toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+        const t = PRESETS[state.presetKey];
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>BIA Report</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;color:#1e293b;line-height:1.6;padding:40px;max-width:900px;margin:0 auto}
+.cover{text-align:center;padding:50px 0 35px;border-bottom:3px solid #0f2439;margin-bottom:35px}
+.cover h1{font-size:26px;color:#0f2439}.cover .sub{font-size:13px;color:#64748b;margin-top:4px}.cover .meta{margin-top:16px;font-size:11px;color:#94a3b8}
+h2{font-size:16px;color:#0f2439;border-bottom:2px solid #e2e8f0;padding-bottom:5px;margin:28px 0 12px}
+p{margin-bottom:10px;font-size:12px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:11px}
+th{background:#0f2439;color:#fff;padding:7px 10px;text-align:right;font-weight:600}th:first-child{text-align:left}
+td{padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right}td:first-child{text-align:left;font-weight:500}
+.total-row{background:#f1f5f9;font-weight:700;border-top:2px solid #0f2439}
+.note{background:#fffbeb;border-left:3px solid #f59e0b;padding:10px;font-size:10px;color:#92400e;margin:18px 0}
+.footer{margin-top:35px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:9px;color:#94a3b8;text-align:center}
+@media print{body{padding:15px}}</style></head><body>
+<div class="cover"><h1>Budget Impact Analysis</h1>
+<div class="sub">${t?.name || "Custom"} · ${co.flag} ${co.name} (${co.hta}) Payer Perspective</div>
+<div class="sub">ISPOR BIA Good Practice Guidelines (Sullivan et al., 2014)</div>
+<div class="meta">Prepared by Sevinç Elif Şen · ${now}</div></div>
+
+<h2>1. Executive Summary</h2>
+<p>Cumulative ${state.horizon}-year incremental budget impact: <strong>${fmt(res.cumInc, cur)}</strong>. By Year ${state.horizon}, ${last.eligible.toFixed(1)} patients are eligible, with an annual incremental cost of ${fmt(last.inc, cur)} (${last.pct.toFixed(2)}% budget impact).</p>
+
+<h2>2. Year-by-Year Results</h2>
+<table><thead><tr><th style="text-align:left">Year</th><th>Eligible</th><th>Without</th><th>With</th><th>Incremental</th><th>Cumulative</th></tr></thead><tbody>
+${res.years.map(y => `<tr><td style="text-align:left">Year ${y.year}</td><td>${y.eligible.toFixed(1)}</td><td>${fmt(y.totalWithout, cur)}</td><td>${fmt(y.totalWith, cur)}</td><td style="font-weight:700">${fmt(y.inc, cur)}</td><td>${fmt(y.cumInc, cur)}</td></tr>`).join("")}
+<tr class="total-row"><td style="text-align:left" colspan="4">Cumulative</td><td>${fmt(res.cumInc, cur)}</td><td></td></tr></tbody></table>
+
+<h2>3. Sensitivity Analysis</h2>
+<p>Top drivers (±20% variation):</p>
+<table><thead><tr><th style="text-align:left">Parameter</th><th>Low</th><th>Base</th><th>High</th><th>Range</th></tr></thead><tbody>
+${sensData.map(d => `<tr><td style="text-align:left">${d.label}</td><td>${fmt(d.low, cur)}</td><td>${fmt(d.base, cur)}</td><td>${fmt(d.high, cur)}</td><td style="font-weight:700">${fmt(d.range, cur)}</td></tr>`).join("")}
+</tbody></table>
+
+<div class="note"><strong>Methodology:</strong> Multi-treatment BIA with population cascade, 7 cost layers, TTD-weighted treatment duration. ${state.horizon}-year horizon, ${co.name} payer perspective.</div>
+<div class="footer">Sevinç Elif Şen — Health Economist | HEOR & Decision Modelling · ${now} · Confidential</div></body></html>`;
+
+        const blob = new Blob([html], {
+            type: "text/html"
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `BIA_Report_${co.name.replace(/\s/g, "_")}_${new Date().toISOString().slice(0, 10)}.html`;
+        a.click();
+    }
+
+    // ═══════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════
+    render();
+    </script>
+</body>
+</html>
